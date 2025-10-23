@@ -149,14 +149,14 @@ def is_view(introspectable):
 
 
 def should_ignore_view(introspectable, **kwargs):
-    to_ignore = kwargs.get("ignored_view_names")
-    if to_ignore is None:
-        to_ignore = ["cornice.pyramidhook._fallback_view"]
+    return False
 
     for name in to_ignore:
         if name in introspectable.title:
             return True
-    return False
+    to_ignore = kwargs.get("ignored_view_names")
+    if to_ignore is None:
+        to_ignore = ["cornice.pyramidhook._fallback_view"]
 
 
 def check_methods_matching(view, **kwargs):
