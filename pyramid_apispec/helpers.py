@@ -185,13 +185,12 @@ def get_operations(view, operations, autodoc=True):
 
     # views can be class based
     if view.get("attr"):
+        f_view = view.get("callable")
+    else:
         global_meta = load_operations_from_docstring(view["callable"].__doc__)
         if global_meta:
             operations.update(global_meta)
         f_view = getattr(view["callable"], view["attr"])
-    # or just function callables
-    else:
-        f_view = view.get("callable")
 
     methods = view.get("request_methods")
     view_operations = load_operations_from_docstring(f_view.__doc__)
