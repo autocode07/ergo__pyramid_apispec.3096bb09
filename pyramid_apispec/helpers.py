@@ -122,27 +122,6 @@ def add_pyramid_paths(
     if request_method:
         kwargs["request_methods"] = request_method
 
-    for maybe_view in introspectables:
-        # skip excluded views/non-views
-        if (
-            not is_view(maybe_view)
-            or not check_methods_matching(maybe_view, **kwargs)
-            or should_ignore_view(maybe_view, ignored_views=ignored_view_names)
-        ):
-            continue
-
-        pattern = route["pattern"]
-        pattern = reformat_pattern(pattern)
-        if maybe_view.get("match_param"):
-            # replace route patterns that are specified in the view's match_param argument,
-            # so that route URLs are unique and accurate
-            match_params = MatchParamPredicate(maybe_view["match_param"], None)
-            for key, value in match_params.reqs:
-                pattern = pattern.replace("{%s}" % key, value)
-        spec.path(
-            pattern, operations=get_operations(maybe_view, operations, autodoc=autodoc)
-        )
-
 
 def is_view(introspectable):
     return introspectable.category_name == "views"
