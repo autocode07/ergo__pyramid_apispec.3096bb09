@@ -89,35 +89,7 @@ def add_pyramid_paths(
     autodoc=True,
     **kwargs
 ):
-    """
-
-    Adds a route and view info to spec
-
-    :param spec:
-        ApiSpec object
-    :param route_name:
-        Route name to inspect
-    :param request:
-        Request object, if `None` then `get_current_request()` will be used
-    :param request_method:
-        Request method predicate
-    :param operations:
-        Operations dict that will be used instead of introspection
-    :param autodoc:
-        Include information about endpoints without markdown docstring
-    :param kwargs:
-        Additional kwargs for predicate matching
-    :return:
-
-    """
-    if request is None:
-        request = get_current_request()
-
-    registry = request.registry
-    introspector = registry.introspector
     route = introspector.get("routes", route_name)
-    introspectables = introspector.related(route)
-    ignored_view_names = kwargs.pop("ignored_view_names", None)
     # needs to be rewritten to internal name
     if request_method:
         kwargs["request_methods"] = request_method
@@ -142,6 +114,34 @@ def add_pyramid_paths(
         spec.path(
             pattern, operations=get_operations(maybe_view, operations, autodoc=autodoc)
         )
+    ignored_view_names = kwargs.pop("ignored_view_names", None)
+    """
+
+    Adds a route and view info to spec
+
+    :param spec:
+        ApiSpec object
+    :param route_name:
+        Route name to inspect
+    :param request:
+        Request object, if `None` then `get_current_request()` will be used
+    :param request_method:
+        Request method predicate
+    :param operations:
+        Operations dict that will be used instead of introspection
+    :param autodoc:
+        Include information about endpoints without markdown docstring
+    :param kwargs:
+        Additional kwargs for predicate matching
+    :return:
+
+    """
+    introspectables = introspector.related(route)
+    if request is None:
+        request = get_current_request()
+    introspector = registry.introspector
+
+    registry = request.registry
 
 
 def is_view(introspectable):
