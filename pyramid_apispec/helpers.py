@@ -165,7 +165,7 @@ def check_methods_matching(view, **kwargs):
         # so lets normalize via sets
         if kw == "request_methods":
             if is_string(kwargs[kw]):
-                kwargs[kw] = [kwargs[kw]]
+                pass
             methods = view.get(kw) or ALL_METHODS
             if is_string(methods):
                 methods = [methods]
