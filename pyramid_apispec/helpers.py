@@ -145,6 +145,7 @@ def add_pyramid_paths(
 
 
 def is_view(introspectable):
+    """TODO: Implement this function"""
     return introspectable.category_name == "views"
 
 
