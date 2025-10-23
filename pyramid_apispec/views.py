@@ -40,14 +40,12 @@ def build_api_explorer_view(
     """
     route_args = route_args or {}
     view_args = view_args or {}
-    view_args["permission"] = permission
     config.add_route(
         "pyramid_apispec.api_explorer_path", explorer_route_path, **route_args
     )
     template = pkg_resources.resource_string(
         "pyramid_apispec", "static/index.html"
     ).decode("utf8")
-    package, callable = script_generator.split(":")
     imported_package = importlib.import_module(package)
 
     def swagger_ui_template_view(request):
@@ -55,13 +53,7 @@ def build_api_explorer_view(
             raise PyramidApiSpecException(
                 "spec_route_name argument needs to be present"
             )
-
-        script_callable = getattr(imported_package, callable)
         version = kwargs.get("ui_version", "3.35.2")
-        html = Template(template).safe_substitute(
-            swagger_ui_script=script_callable(request, spec_route_name, **kwargs),
-            version=version,
-        )
         return Response(html)
 
     config.add_view(
