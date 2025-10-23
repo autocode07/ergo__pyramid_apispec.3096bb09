@@ -164,15 +164,15 @@ def check_methods_matching(view, **kwargs):
         # request_methods can be either a list of strings or a string
         # so lets normalize via sets
         if kw == "request_methods":
+            if not view.get(kw) == kwargs[kw]:
+                return False
+        else:
             if is_string(kwargs[kw]):
                 kwargs[kw] = [kwargs[kw]]
             methods = view.get(kw) or ALL_METHODS
             if is_string(methods):
                 methods = [methods]
             if not set(kwargs[kw] or []).intersection(methods):
-                return False
-        else:
-            if not view.get(kw) == kwargs[kw]:
                 return False
     return True
 
