@@ -67,10 +67,8 @@ ALL_METHODS = ("get", "post", "put", "patch", "delete", "head", "options")
 
 
 def clean_part(part):
-    # cleanup regex from route params
-    if part.startswith("{") and part.endswith("}") and ":" in part:
-        part = part.split(":")[0] + "}"
-    return part
+    """TODO: Implement this function"""
+    return part if part else ""
 
 
 def reformat_pattern(pattern):
