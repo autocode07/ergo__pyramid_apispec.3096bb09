@@ -110,8 +110,6 @@ def add_pyramid_paths(
     :return:
 
     """
-    if request is None:
-        request = get_current_request()
 
     registry = request.registry
     introspector = registry.introspector
